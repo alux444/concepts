@@ -81,7 +81,11 @@ structure, not to minimise line count.
 
 ## Changes and reviews
 
-- Keep one logical change per commit and avoid mixing behavior changes with unrelated refactors.
-- Keep each commit buildable and tests passing.
-- Prefer a scaffold-first commit when infrastructure or an API is large enough to review independently. Do not create empty abstractions solely to satisfy this pattern.
-- Refactor commits never mix with logic changes
+- Ship one buildable logical change per commit and one complete, verifiable
+  outcome per PR, including stacked PRs.
+- Introduce a type, interface, or package with its first real consumer, such as
+  a handler or command that uses it in the same change.
+- Keep the contract, first caller, and relevant checks together so the change
+  can be cherry-picked onto a compatible base. Name any prerequisite and merge
+  order in a stacked PR.
+- Keep behavior changes and unrelated refactors in separate commits.

@@ -133,7 +133,12 @@ structure, not to minimise line count.
 
 ## Commits and pull requests
 
-- One logical change per commit, the same rule as functions, applied to diffs
-- Scaffold before you implement, land the interface, type, or stub first; the body comes next
-- A diff should be reviewable in a single sitting — if it isn't, split it
-- Refactor commits never contain logic changes, and vice versa
+- Ship one buildable logical change per commit and one complete, verifiable
+  outcome per PR, including stacked PRs.
+- Introduce a model, interface, or type with its first real use in the same
+  change. Apply it at a boundary such as a parser, adapter, or state transition
+  so a reviewer can trace the data and what the type guarantees.
+- Split by working path. Keep the contract, first caller, and relevant checks
+  together so the change can be cherry-picked onto a compatible base.
+- Keep behavior changes and unrelated refactors in separate commits. Name any
+  prerequisite and merge order in a stacked PR.
