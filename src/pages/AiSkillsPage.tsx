@@ -11,6 +11,7 @@ const skills: SkillDownload[] = [
   { label: "TypeScript code standards", name: "typescript-code-standards" },
   { label: "Swift code standards", name: "swift-code-standards" },
   { label: "Go code standards", name: "go-code-standards" },
+  { label: "Commit and PR standards", name: "commit-standards" },
   { label: "Command-line tooling", name: "command-line-tooling" },
 ];
 

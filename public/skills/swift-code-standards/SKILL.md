@@ -85,7 +85,11 @@ structure, not to minimise line count.
 
 ## Commits and pull requests
 
-- One logical change per commit
-- Scaffold (module + protocol stub) before implementation, as separate commits
-- Reviewable in a single sitting or split it
-- Refactor commits never mix with logic changes
+- Ship one buildable logical change per commit and one complete, verifiable
+  outcome per PR, including stacked PRs.
+- Introduce a model, module, or protocol with its first real consumer. Wire a
+  new protocol implementation into a working app path in the same change.
+- Keep the contract, first caller, and relevant checks together so the change
+  can be cherry-picked onto a compatible base. Name any prerequisite and merge
+  order in a stacked PR.
+- Keep behavior changes and unrelated refactors in separate commits.
